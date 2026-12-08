@@ -1,0 +1,247 @@
+
+/* GENERAL PAGE SETTINGS */
+
+* {
+    font-family: 'Open Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* HEADINGS */
+
+h1, h2, h3, .Shantell-Sans {
+    font-family: 'Shantell Sans', cursive;
+}
+
+/* BRAND COLORS */
+
+:root {
+    --blue: #104C5B;
+    --yellow: #E3D99B;
+    --light-yellow: #F0E8B8;
+}
+
+/* PAGE BACKGROUND */
+
+body {
+    color: var(--blue);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+    padding: 60px 14px;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* COW PRINT BACKGROUND */
+
+
+.backgroundImg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+
+    background-image:
+        linear-gradient(
+            rgba(188, 205, 209, 0.75),
+            rgba(188, 205, 209, 0.75)
+        ),
+        url("https://external-cdn.morphic.com/website-production/assets/seo/images/seo/17-07-d/cow-print-pattern/cow-print-pattern-9x16-06.webp?tr=w-320,q-80");
+
+    background-repeat: repeat;
+    background-size: 320px auto;
+    background-position: center;
+}
+
+
+/* PROFILE SECTION */
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+/* PROFILE PICTURE CIRCLE */
+
+.profile-photo {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin-bottom: 12px;
+}
+
+/* PROFILE IMAGE */
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    position: relative;
+    z-index: 1;
+}
+
+/* HAND-DRAWN YELLOW OUTLINE */
+
+.profile-photo::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border: 4px solid var(--yellow);
+    border-radius: 47% 53% 49% 51% / 52% 46% 54% 48%;
+    transform: rotate(-7deg);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* SECOND SCRIBBLE OUTLINE */
+
+.profile-photo::after {
+    content: "";
+    position: absolute;
+    inset: -13px;
+    border: 2px solid var(--yellow);
+    border-radius: 52% 48% 53% 47% / 46% 55% 45% 54%;
+    transform: rotate(6deg);
+    opacity: 0.9;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* PROFILE HEADING */
+
+header h1 {
+    font-size: 1.1em;
+    font-weight: 400;
+    color: var(--blue);
+}
+
+header mark {
+    background: var(--yellow);
+    color: var(--blue);
+    border-radius: 4px;
+    padding: 2px 5px;
+}
+
+header p {
+    font-size: 1em;
+    font-weight: 700;
+    color: var(--blue);
+    max-width: 550px;
+    line-height: 1.6;
+}
+
+/* SOCIAL MEDIA LINKS */
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 460px;
+    position: relative;
+    z-index: 1;
+}
+
+/* INDIVIDUAL BUTTONS */
+
+.link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    padding: 14px 20px;
+
+    background: var(--yellow);
+    border: 2px solid var(--blue);
+    border-radius: 18px;
+
+    color: var(--blue);
+    text-decoration: none;
+
+    transition: 200ms ease;
+    cursor: pointer;
+}
+
+/* BUTTON TEXT */
+
+.link p {
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--blue);
+    text-decoration: none;
+    position: relative;
+    z-index: 1;
+}
+
+/* BUTTON ICONS */
+
+.link i {
+    color: var(--blue);
+    font-size: 1.2em;
+    position: relative;
+    z-index: 1;
+}
+
+/* BUTTON HOVER EFFECT */
+
+.link:hover {
+    background: var(--light-yellow);
+    transform: translateY(-3px);
+    box-shadow: 3px 4px 0 var(--blue);
+}
+
+/* HIDE OLD DARK BUTTON BACKGROUND */
+
+.linkBackground {
+    display: none;
+}
+
+/* LARGER SCREENS */
+
+@media (min-width: 640px) {
+
+    body {
+        gap: 42px;
+        padding: 80px 20px;
+    }
+
+    .profile-photo {
+        width: 220px;
+        height: 220px;
+    }
+
+    header h1 {
+        font-size: 1.3em;
+    }
+
+    header p {
+        font-size: 1.1em;
+    }
+
+    main {
+        gap: 20px;
+    }
+
+    .link {
+        padding: 16px 22px;
+    }
+
+    .link p {
+        font-size: 1.1em;
+    }
+}
